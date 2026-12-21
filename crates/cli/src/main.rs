@@ -162,7 +162,27 @@ fn emit(v: &Value) -> Result<()> {
 }
 
 fn main() -> Result<()> {
+    quiet_on_closed_pipe();
     run(Cli::parse())
+}
+
+/// `worldir ops x.step | head` must end quietly when the reader closes the pipe, not panic. Rust
+/// ignores SIGPIPE, so a closed stdout surfaces as a panic inside `println!`; this turns exactly
+/// that panic into a clean exit and leaves every other panic as it was.
+fn quiet_on_closed_pipe() {
+    let default = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let msg = info
+            .payload()
+            .downcast_ref::<String>()
+            .map(String::as_str)
+            .or_else(|| info.payload().downcast_ref::<&str>().copied())
+            .unwrap_or("");
+        if msg.contains("Broken pipe") {
+            std::process::exit(0);
+        }
+        default(info);
+    }));
 }
 
 fn run(cli: Cli) -> Result<()> {

@@ -218,11 +218,7 @@ pub fn t2(bytes: &[u8], cat: &Catalog) -> Result<Value> {
     let fp = pq.keys().filter(|k| !tq.contains_key(*k)).count();
     let p = pct(tp, tp + fp);
     let r = pct(tp, tp + fnn);
-    let f1 = if p + r == 0.0 {
-        0.0
-    } else {
-        (2.0 * p * r / (p + r) * 10.0).round() / 10.0
-    };
+    let f1 = f1_pct(tp, fp, fnn);
     Ok(json!({
         "schema": "worldir.bench.t2.v1",
         "truth_lines": tq.len(),
@@ -313,11 +309,7 @@ pub fn t3(bytes: &[u8], cat: &Catalog) -> Result<Value> {
     }
     let (nt, np) = (truth.l2.stacks.len(), pred.l2.stacks.len());
     let (p, r) = (pct(exact, np), pct(exact, nt));
-    let f1 = if p + r == 0.0 {
-        0.0
-    } else {
-        (2.0 * p * r / (p + r) * 10.0).round() / 10.0
-    };
+    let f1 = f1_pct(exact, np.saturating_sub(exact), nt.saturating_sub(exact));
     Ok(json!({
         "schema": "worldir.bench.t3.v1",
         "truth_stacks": nt,
@@ -340,4 +332,29 @@ pub fn t3(bytes: &[u8], cat: &Catalog) -> Result<Value> {
                    stripped geometry; both use the same projector, so this measures what \
                    identification error costs, not whether the stacks are physically real",
     }))
+}
+
+/// F1 as a percentage to one decimal, from the counts rather than from the already-rounded
+/// precision and recall (rounding those first can move the last digit).
+fn f1_pct(tp: usize, fp: usize, fnn: usize) -> f64 {
+    let d = 2 * tp + fp + fnn;
+    if d == 0 {
+        0.0
+    } else {
+        (200.0 * tp as f64 / d as f64 * 10.0).round() / 10.0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::f1_pct;
+
+    #[test]
+    fn f1_comes_from_counts_not_rounded_percentages() {
+        // 166 exact of 186 predicted and 177 true: 2·166/363 = 91.46%, which rounds to 91.5.
+        // Rounding precision (89.2) and recall (93.8) first gives 91.4.
+        assert_eq!(f1_pct(166, 20, 11), 91.5);
+        assert_eq!(f1_pct(0, 0, 0), 0.0);
+        assert_eq!(f1_pct(16, 0, 0), 100.0);
+    }
 }

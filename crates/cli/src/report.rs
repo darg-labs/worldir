@@ -311,8 +311,13 @@ fn hole_json(h: &eir::Hole, kind: &str) -> Value {
         "through": det_bool(h.through),
         "entry": entry,
         "thread": thread,
-        "fastener_calls": {"machined": calls(passes::hardware::Process::Machined),
-                           "printed": calls(passes::hardware::Process::Printed)},
+        // What fastener a bore of this size is drilled for. A shaft is not a hole, so it gets none.
+        "fastener_calls": if kind == "hole" {
+            json!({"machined": calls(passes::hardware::Process::Machined),
+                   "printed": calls(passes::hardware::Process::Printed)})
+        } else {
+            Value::Null
+        },
         "faces": h.faces.len(),
         "confidence": r6(h.confidence as f64),
     })
