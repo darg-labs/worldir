@@ -249,7 +249,7 @@ fn dfm_cites_parts_and_holes() {
 }
 
 #[test]
-fn advise_weighs_every_identified_joint_and_invents_nothing() {
+fn advise_considers_every_identified_joint_and_invents_nothing() {
     let v = json_of(&[
         "advise",
         &fixture("plate_bracket.step"),
