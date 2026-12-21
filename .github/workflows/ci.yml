@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, test)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: cargo test (unit and offline end-to-end, including the MCP stdio test)
+        run: cargo test --workspace
+      - name: fixtures regenerate byte for byte
+        run: |
+          python3 -I scripts/make-fixtures.py "$RUNNER_TEMP/fixtures"
+          diff -r "$RUNNER_TEMP/fixtures" tests/fixtures/step
+      - name: MCP smoke test against the built binary
+        run: |
+          cargo build --bin worldir
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"fastener_operations","arguments":{"path":"tests/fixtures/step/plate_bracket.step"}}}' \
+            | target/debug/worldir --catalog tests/fixtures/catalog mcp > "$RUNNER_TEMP/mcp.jsonl"
+          python3 -I - "$RUNNER_TEMP/mcp.jsonl" <<'PY'
+          import json, sys
+          r = {m["id"]: m for m in map(json.loads, open(sys.argv[1]))}
+          assert r[1]["result"]["serverInfo"]["name"] == "worldir"
+          assert len(r[2]["result"]["tools"]) == 9
+          ops = r[3]["result"]["structuredContent"]
+          assert not r[3]["result"]["isError"]
+          assert ops["schema"] == "worldir.ops.v1"
+          assert len(ops["screw_operations"]) == 2
+          assert all(s["drive"]["direction"] == [0.0, 0.0, -1.0] for s in ops["screw_operations"])
+          print("MCP smoke OK:", len(r[2]["result"]["tools"]), "tools,", len(ops["screw_operations"]), "screw operations")
+          PY
+      - name: plugin and MCP manifests parse
+        run: python3 -I -c "import json; [json.load(open(f)) for f in ('.mcp.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json')]"
+
+  msrv:
+    name: MSRV (1.89)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.89"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: msrv
+      - name: cargo build --workspace
+        run: cargo build --workspace
