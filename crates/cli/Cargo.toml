@@ -3,6 +3,7 @@ name = "worldir"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 rust-version.workspace = true
 publish = false
 description = "Compile a STEP assembly into a typed engineering IR, robot assembly operations and cell requirements"

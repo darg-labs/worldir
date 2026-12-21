@@ -249,6 +249,26 @@ fn dfm_cites_parts_and_holes() {
 }
 
 #[test]
+fn advise_weighs_every_identified_joint_and_invents_nothing() {
+    let v = json_of(&[
+        "advise",
+        &fixture("plate_bracket.step"),
+        "--catalog",
+        &catalog(),
+    ]);
+    assert_eq!(v["schema"], "worldir.advise.v1");
+    assert_eq!(v["joints_considered"], 2);
+    assert_eq!(v["of_stacks"], 2);
+    // An M3x8 clamping 3 mm leaves 5 mm of thread: inside 1-3 diameters, and one length in use,
+    // so there is nothing to change.
+    assert_eq!(v["total"], 0);
+    // Without tables there are no stacks, so nothing to weigh, and nothing is made up.
+    let bare = json_of(&["advise", &fixture("plate_bracket.step")]);
+    assert_eq!(bare["joints_considered"], 0);
+    assert_eq!(bare["total"], 0);
+}
+
+#[test]
 fn two_compiles_hash_identically() {
     let v = json_of(&["determinism", &fixture("plate_bracket.step")]);
     assert_eq!(v["pass"], true);
@@ -314,6 +334,7 @@ fn mcp_server_answers_over_stdio_with_cited_ids() {
             "fastener_operations",
             "cell_requirements",
             "dfm_findings",
+            "fastener_advice",
             "explain"
         ]
     );

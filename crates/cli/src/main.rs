@@ -96,6 +96,12 @@ enum Cmd {
         #[arg(long, default_value_t = 100)]
         limit: usize,
     },
+    /// Screw-length recommendations from measured grip: too-short screws, fewer lengths.
+    Advise {
+        file: PathBuf,
+        #[arg(long, default_value_t = 50)]
+        limit: usize,
+    },
     /// Explain one entity by id.
     Explain { file: PathBuf, entity: String },
     /// Serve the read-only MCP tools over stdio.
@@ -233,6 +239,12 @@ fn run(cli: Cli) -> Result<()> {
                         Ok(())
                     }
                 }
+                Cmd::Advise { file, limit } => emit(&report::advise(
+                    &s.compile(&file)?,
+                    &s.status,
+                    &s.catalog,
+                    limit,
+                )),
                 Cmd::Dfm { file, limit } => {
                     let v = report::dfm(&s.compile(&file)?, &s.status, limit);
                     if json {

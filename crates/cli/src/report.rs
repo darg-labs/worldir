@@ -782,6 +782,13 @@ pub fn explain(c: &Compiled, cat: &CatalogStatus, q: &str) -> Result<Value> {
                 .expect("resolved");
             let mut v = hole_json(h, k);
             v["face_ids"] = json!(h.faces.iter().map(|f| hex(f.id)).collect::<Vec<_>>());
+            v["why"] = json!(if k == "hole" {
+                "cylindrical faces of one part sharing an axis, with material outside the cylinder; \
+                 diameter is the radius stored in the file, depth the axial extent of their vertices"
+            } else {
+                "cylindrical faces of one part sharing an axis, with material inside the cylinder; \
+                 diameter is the radius stored in the file, length the axial extent of their vertices"
+            });
             json!({"layer": "L1", "kind": k, "entity": v})
         }
         Some(Kind::Coaxial) => {
@@ -817,6 +824,9 @@ pub fn explain(c: &Compiled, cat: &CatalogStatus, q: &str) -> Result<Value> {
                 "id": hex(id), "bearing": hex(s.bearing.id), "bearing_id": s.bearing_id,
                 "housing": hex(s.housing.id), "d_outer_mm": r6(s.d_outer),
                 "d_housing_mm": r6(s.d_housing), "fit_outer": fit(s.fit_outer),
+                "why": "the bearing was identified from its bore, outer diameter and width; the \
+                        instance whose bore is coaxial with its outer ring houses it, and the fit is \
+                        classified from the measured diametral difference",
             }})
         }
         Some(Kind::Document) => {
@@ -825,4 +835,100 @@ pub fn explain(c: &Compiled, cat: &CatalogStatus, q: &str) -> Result<Value> {
         _ => anyhow::bail!("entity {} has a kind this build cannot explain", hex(id)),
     };
     Ok(finish(envelope("worldir.explain.v1", c, cat), body, vec![]))
+}
+
+/// `worldir advise` / MCP `fastener_advice`: screw-length recommendations from measured grip.
+///
+/// A stack becomes a length decision only when its bolt resolves to a catalogue entry: the
+/// catalogue supplies the thread diameter and the lengths that exist to choose between.
+pub fn advise(
+    c: &Compiled,
+    cat: &CatalogStatus,
+    catalog: &catalog::Catalog,
+    limit: usize,
+) -> Value {
+    let mut joints = Vec::new();
+    let (mut unidentified, mut no_grip) = (0usize, 0usize);
+    for s in &c.l2.stacks {
+        let Some(e) = s.bolt_id.as_deref().and_then(|id| catalog.get(id)) else {
+            unidentified += 1;
+            continue;
+        };
+        let (Some(len), true) = (e.length, s.grip_length > 0.0) else {
+            no_grip += 1;
+            continue;
+        };
+        joints.push((
+            s.id,
+            advise::Joint {
+                bolt_id: e.id.clone(),
+                family: e.id.split(':').next().unwrap_or("").to_owned(),
+                thread_mm: e.thread_d,
+                length_mm: len,
+                grip_mm: s.grip_length,
+            },
+        ));
+    }
+    let lengths_for = |family: &str, thread: f64| -> Vec<f64> {
+        let mut v: Vec<f64> = catalog
+            .entries
+            .iter()
+            .filter(|e| {
+                e.id.split(':').next() == Some(family) && (e.thread_d - thread).abs() < 1e-6
+            })
+            .filter_map(|e| e.length)
+            .collect();
+        v.sort_by(f64::total_cmp);
+        v.dedup_by(|a, b| (*a - *b).abs() < 1e-6);
+        v
+    };
+    let plain: Vec<advise::Joint> = joints.iter().map(|(_, j)| j.clone()).collect();
+    let advice = advise::from_joints(&plain, &lengths_for);
+    let rows: Vec<Value> = advice
+        .iter()
+        .take(limit)
+        .map(|a| {
+            // The stacks a recommendation is about: those whose bolt it names, or, for a
+            // family-wide recommendation, every stack of that family and thread size.
+            let stacks: Vec<String> = joints
+                .iter()
+                .filter(|(_, j)| {
+                    a.subject == j.bolt_id
+                        || a.subject
+                            == format!("{} M{:.0}", advise::family_name(&j.family), j.thread_mm)
+                })
+                .map(|(id, _)| hex(*id))
+                .collect();
+            json!({
+                "kind": a.kind,
+                "severity": match a.severity { advise::Severity::Blocking => "blocking", advise::Severity::Advisory => "advisory" },
+                "subject": a.subject,
+                "action": a.action,
+                "evidence": a.evidence,
+                "effect": a.effect,
+                "stacks": stacks,
+            })
+        })
+        .collect();
+    let mut abst = Vec::new();
+    if unidentified > 0 {
+        abst.push(abstain(
+            "stacks whose bolt has no catalogue entry",
+            &format!("{unidentified} stack(s): no thread diameter or length table to decide from"),
+        ));
+    }
+    if no_grip > 0 {
+        abst.push(abstain(
+            "stacks with no measured grip or no catalogue length",
+            &format!("{no_grip} stack(s) left out rather than guessed"),
+        ));
+    }
+    let payload = json!({
+        "joints_considered": joints.len(),
+        "of_stacks": c.l2.stacks.len(),
+        "total": advice.len(),
+        "recommendations": rows,
+        "basis": "measured grip length (the thickness a bolt clamps) plus 1 to 3 thread diameters of engagement; lengths chosen by an optimal minimum cover over the catalogue lengths",
+    });
+    finish(envelope("worldir.advise.v1", c, cat), payload, abst)
 }

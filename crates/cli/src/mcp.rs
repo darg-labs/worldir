@@ -73,6 +73,9 @@ pub fn tools() -> Vec<Value> {
         t("dfm_findings", "DFM findings",
           "Design-for-manufacture findings on made (unidentified) parts: thread engagement, edge distance, hole spacing, counterbore geometry. Each cites its part and holes and states the threshold applied.",
           json!({"limit": {"type": "integer", "minimum": 1, "maximum": 5000, "default": 100}})),
+        t("fastener_advice", "Fastener length advice",
+          "Recommendations from measured grip length: screws too short to reach one thread diameter of engagement, and where fewer screw lengths would build the same machine. Each cites its stacks and states its evidence.",
+          json!({"limit": {"type": "integer", "minimum": 1, "maximum": 1000, "default": 50}})),
         t("explain", "Explain an entity",
           "Explain one IR entity by id (part, instance, face, hole, coaxial relation, fastener stack, bearing seat): its fields, the entities it relates to, and why it exists.",
           json!({"entity": {"type": "string", "description": "Entity id, 32 hex digits, or a unique prefix of 8 or more."}})),
@@ -88,7 +91,7 @@ impl Server {
         }
     }
 
-    fn compiled(&mut self, args: &Value) -> Result<(&Compiled, &CatalogStatus)> {
+    fn compiled(&mut self, args: &Value) -> Result<(&Compiled, &CatalogStatus, &catalog::Catalog)> {
         let path = match args.get("path").and_then(Value::as_str) {
             Some(p) => PathBuf::from(p),
             None => self
@@ -108,7 +111,7 @@ impl Server {
             self.cache.insert(path.clone(), (len, mtime, c));
         }
         let c = &self.cache.get(&path).expect("just inserted").2;
-        Ok((c, &self.session.status))
+        Ok((c, &self.session.status, &self.session.catalog))
     }
 
     fn call(&mut self, name: &str, args: &Value) -> Result<Value> {
@@ -128,7 +131,7 @@ impl Server {
             .get("entity")
             .and_then(Value::as_str)
             .map(str::to_owned);
-        let (c, cat) = self.compiled(args)?;
+        let (c, cat, catalog) = self.compiled(args)?;
         Ok(match name {
             "summary" => crate::report::summary(c, cat),
             "parts" => crate::report::parts(c, cat, offset, limit_parts),
@@ -143,6 +146,7 @@ impl Server {
             "fastener_operations" => crate::report::ops(c, cat),
             "cell_requirements" => crate::report::cell(c, cat),
             "dfm_findings" => crate::report::dfm(c, cat, limit_dfm),
+            "fastener_advice" => crate::report::advise(c, cat, catalog, usize_arg("limit", 50)),
             "explain" => {
                 let q = entity.context("`entity` is required")?;
                 crate::report::explain(c, cat, &q)?

@@ -289,7 +289,8 @@ pub fn from_joints(joints: &[Joint], lengths_for: &dyn Fn(&str, f64) -> Vec<f64>
     out
 }
 
-fn family_name(family: &str) -> String {
+/// Display name of a catalogue family, as used in an [`Advice::subject`].
+pub fn family_name(family: &str) -> String {
     let upper = family.to_uppercase();
     match upper.split_once(|c: char| c.is_ascii_digit()) {
         Some((alpha, _)) if !alpha.is_empty() => {
