@@ -1,0 +1,13 @@
+{
+  "name": "worldir",
+  "version": "0.1.0",
+  "description": "Read a STEP CAD assembly the way a robot needs to: parts, holes, fits and fastener stacks, robot assembly operations, cell requirements and DFM findings, every answer citing IR entity ids. Wires the read-only `worldir mcp` server and the worldir skill. Needs the `worldir` binary on PATH.",
+  "author": {
+    "name": "Darg Labs",
+    "url": "https://github.com/darg-labs"
+  },
+  "homepage": "https://github.com/darg-labs/worldir",
+  "repository": "https://github.com/darg-labs/worldir",
+  "license": "MIT OR Apache-2.0",
+  "keywords": ["cad", "step", "robotics", "assembly", "manufacturing", "mcp"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "worldir",
+  "owner": {
+    "name": "Darg Labs",
+    "url": "https://github.com/darg-labs"
+  },
+  "plugins": [
+    {
+      "name": "worldir",
+      "source": "./",
+      "description": "Read STEP assemblies the way a robot needs to: MCP server and skill for the worldir CLI."
+    }
+  ]
+}
