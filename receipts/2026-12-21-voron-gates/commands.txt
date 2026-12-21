@@ -1,0 +1,8 @@
+target/release/worldir determinism corpus/data/Voron_2.4r2_Assembly.step  > voron24.determinism.json
+target/release/worldir compile corpus/data/Voron_2.4r2_Assembly.step --json  > voron24.compile.json
+target/release/worldir cell corpus/data/Voron_2.4r2_Assembly.step --json  > voron24.cell.json
+target/release/worldir bench corpus/data/Voron_2.4r2_Assembly.step --t2 --t3 --show 20  > voron24.bench.json
+target/release/worldir determinism corpus/data/trident_assembly.step  > trident.determinism.json
+target/release/worldir compile corpus/data/trident_assembly.step --json  > trident.compile.json
+target/release/worldir cell corpus/data/trident_assembly.step --json  > trident.cell.json
+target/release/worldir bench corpus/data/trident_assembly.step --t2 --t3 --show 20  > trident.bench.json

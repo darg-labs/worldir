@@ -1,0 +1,108 @@
+{
+  "abstentions": [
+    {
+      "reason": "STEP does not record volume and computing it needs a solid kernel; not computed",
+      "what": "part volume and mass"
+    }
+  ],
+  "compiler": {
+    "ir": "eir-0.1",
+    "name": "worldir",
+    "pipeline": 3,
+    "version": "0.1.0"
+  },
+  "determinism_aggregate": "2de8052be694bb5dc5f90c98c8f81139",
+  "document": {
+    "diagnostics": [],
+    "entities": 2550911,
+    "producer": "Autodesk Translation Framework v15.8.0.0",
+    "schema": "Ap214",
+    "skipped_records": 0,
+    "units": "Millimetre"
+  },
+  "identity": {
+    "catalog": {
+      "digest": "cb7e4a2729870652dcc81e4196a54fa270d78f939fe2d598941b5b5c81361957",
+      "entries": 1444,
+      "families": [
+        "din653",
+        "din6912",
+        "iso10642",
+        "iso15",
+        "iso4017",
+        "iso4032",
+        "iso4035",
+        "iso4762",
+        "iso7040",
+        "iso7045",
+        "iso7089",
+        "iso7093",
+        "iso7380"
+      ],
+      "note": null,
+      "tables": 12
+    },
+    "providers": [
+      "catalog"
+    ]
+  },
+  "layers": {
+    "L0": {
+      "analytic_fraction": 0.92526,
+      "faces": 59433,
+      "instances": 1414,
+      "parts": 452,
+      "surfaces": {
+        "bspline": 4442,
+        "cone": 5949,
+        "cylinder": 18898,
+        "extrusion": 0,
+        "plane": 28869,
+        "revolution": 0,
+        "sphere": 194,
+        "torus": 1081
+      },
+      "unique_shapes": 284
+    },
+    "L1": {
+      "cylindrical_faces": 37796,
+      "holes": 1627,
+      "shafts": 383
+    },
+    "L2": {
+      "axis_groups": 1020,
+      "bearing_seats": 33,
+      "bolt_clamps_nothing": 212,
+      "coaxial": 7089,
+      "fastener_stacks": 186,
+      "fits": {
+        "clearance": 6313,
+        "interference": 0,
+        "transition": 776
+      },
+      "no_bolt_groups": 101,
+      "unresolved_axis_groups": 313,
+      "unterminated_stacks": 90
+    },
+    "L3": {
+      "assembly_roots": 1141,
+      "max_depth": 8,
+      "place_operations": 1228,
+      "precedence_edges": 226,
+      "screw_operations": 186
+    },
+    "L4_identity": {
+      "bearings": 12,
+      "bolts": 120,
+      "identified_parts": 137,
+      "nuts": 0,
+      "washers": 5
+    }
+  },
+  "schema": "worldir.compile.v1",
+  "source": {
+    "blake3": "bd3459e628b3f0d5817c6730b453d8fae755538162b8de518a5d19c0b05f9ec2",
+    "bytes": 185183500,
+    "file": "trident_assembly.step"
+  }
+}

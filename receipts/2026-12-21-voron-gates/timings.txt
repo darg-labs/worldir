@@ -1,0 +1,8 @@
+voron24.determinism.json             10.4 s
+voron24.compile.json                  6.6 s
+voron24.cell.json                     6.6 s
+voron24.bench.json                   25.9 s
+trident.determinism.json              7.1 s
+trident.compile.json                  4.7 s
+trident.cell.json                     4.5 s
+trident.bench.json                   17.2 s

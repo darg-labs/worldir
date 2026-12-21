@@ -1,0 +1,10 @@
+commit      65c77f90b036c29345885c8d12ab3713649ddafa
+rustc       rustc 1.97.1 (8bab26f4f 2026-07-14)
+cpu         12th Gen Intel(R) Core(TM) i9-12950HX
+threads     single-threaded compiler (one core per run)
+date        2026-12-21T23:42Z
+catalogue   FastenersWB FsData @ 1bf77f734d12 (scripts/fetch-catalog.sh)
+
+sha256 of inputs:
+06b372e40217caa1a7d1f516cb74887247f809e41e1e389f740f290e98441b55  Voron_2.4r2_Assembly.step
+416eda4e9212b894ed6f78ad3a6af55757115ebfcc4c18db933743d97dd48ccf  trident_assembly.step

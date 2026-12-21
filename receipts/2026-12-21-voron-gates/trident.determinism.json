@@ -1,0 +1,8 @@
+{
+  "aggregate": "2de8052be694bb5dc5f90c98c8f81139",
+  "aggregate_second_run": "2de8052be694bb5dc5f90c98c8f81139",
+  "parts": 452,
+  "parts_differing": 0,
+  "pass": true,
+  "schema": "worldir.determinism.v1"
+}

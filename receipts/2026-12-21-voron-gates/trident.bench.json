@@ -1,0 +1,84 @@
+{
+  "catalog": {
+    "digest": "cb7e4a2729870652dcc81e4196a54fa270d78f939fe2d598941b5b5c81361957",
+    "entries": 1444,
+    "tables": 12
+  },
+  "schema": "worldir.bench.v1",
+  "source": {
+    "blake3": "bd3459e628b3f0d5817c6730b453d8fae755538162b8de518a5d19c0b05f9ec2",
+    "bytes": 185183500,
+    "file": "trident_assembly.step"
+  },
+  "t1": {
+    "abstained": 0,
+    "abstention_pct": 0.0,
+    "class_accuracy_pct": 100.0,
+    "class_correct": 65,
+    "excluded_unresolvable_labels": 5,
+    "failures": [
+      {
+        "copies": 2,
+        "label": "M3x16 SHCS",
+        "overall_length_mm": 14.99999999999999,
+        "predicted": "iso4762:M3x12",
+        "truth": "iso4762:M3x16"
+      },
+      {
+        "copies": 2,
+        "label": "M3x16 SHCS",
+        "overall_length_mm": 14.99999999999999,
+        "predicted": "iso4762:M3x12",
+        "truth": "iso4762:M3x16"
+      }
+    ],
+    "precision_answered_pct": 96.9,
+    "schema": "worldir.bench.t1.v1",
+    "scored": 65,
+    "size_exact": 63,
+    "size_exact_pct": 96.9,
+    "wrong": 2
+  },
+  "t2": {
+    "line_f1_pct": 100.0,
+    "line_fn": 0,
+    "line_fp": 0,
+    "line_precision_pct": 100.0,
+    "line_recall_pct": 100.0,
+    "line_tp": 16,
+    "predicted_lines": 16,
+    "qty_exact_lines": 14,
+    "qty_mae": 1.0,
+    "schema": "worldir.bench.t2.v1",
+    "truth_instances": 459,
+    "truth_lines": 16
+  },
+  "t3": {
+    "bolt_only": 4,
+    "caveat": "truth is L2 from the engineer's labels, prediction is L2 from the matcher on stripped geometry; both use the same projector, so this measures what identification error costs, not whether the stacks are physically real",
+    "exact": 166,
+    "grip_mae_mm": 0.03,
+    "grip_pairs": 170,
+    "missed": 7,
+    "precision_pct": 89.2,
+    "predicted_roles": {
+      "bearings": 12,
+      "bolts": 120,
+      "nuts": 0,
+      "washers": 5
+    },
+    "predicted_stacks": 186,
+    "recall_pct": 93.8,
+    "schema": "worldir.bench.t3.v1",
+    "spurious": 16,
+    "stack_f1_pct": 91.5,
+    "truth_roles": {
+      "bearings": 8,
+      "bolts": 50,
+      "nuts": 0,
+      "washers": 2
+    },
+    "truth_stacks": 177,
+    "truth_unresolved_axis_groups": 319
+  }
+}
