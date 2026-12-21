@@ -1,0 +1,17 @@
+[package]
+name = "worldir-fingerprint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Deterministic rotation- and translation-invariant geometry descriptors"
+
+[dependencies]
+serde = { workspace = true }
+eir = { package = "worldir-eir", path = "../eir" }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lib]
+name = "fingerprint"

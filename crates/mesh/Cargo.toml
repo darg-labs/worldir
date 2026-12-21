@@ -1,0 +1,13 @@
+[package]
+name = "worldir-mesh"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "STL ingest and analytic feature recovery"
+
+[dependencies]
+anyhow = { workspace = true }
+
+[lib]
+name = "mesh"

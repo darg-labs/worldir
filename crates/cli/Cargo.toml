@@ -1,0 +1,29 @@
+[package]
+name = "worldir"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Compile a STEP assembly into a typed engineering IR, robot assembly operations and cell requirements"
+
+[[bin]]
+name = "worldir"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+blake3 = { workspace = true }
+clap = { workspace = true }
+rustc-hash = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+eir = { package = "worldir-eir", path = "../eir" }
+step = { package = "worldir-step", path = "../step" }
+mesh = { package = "worldir-mesh", path = "../mesh" }
+fingerprint = { package = "worldir-fingerprint", path = "../fingerprint" }
+catalog = { package = "worldir-catalog", path = "../catalog" }
+passes = { package = "worldir-passes", path = "../passes" }
+dfm = { package = "worldir-dfm", path = "../dfm" }
+robot = { package = "worldir-robot", path = "../robot" }
+advise = { package = "worldir-advise", path = "../advise" }

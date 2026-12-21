@@ -1,0 +1,18 @@
+[package]
+name = "worldir-catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Standard-part catalogues and the deterministic dimensional matcher"
+
+[dependencies]
+anyhow = { workspace = true }
+blake3 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+fingerprint = { package = "worldir-fingerprint", path = "../fingerprint" }
+eir = { package = "worldir-eir", path = "../eir" }
+
+[lib]
+name = "catalog"

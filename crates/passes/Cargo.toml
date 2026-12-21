@@ -1,0 +1,20 @@
+[package]
+name = "worldir-passes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Deterministic EIR compiler passes: L0 GEOM and L1 FEAT"
+
+[dependencies]
+anyhow = { workspace = true }
+rustc-hash = { workspace = true }
+eir = { package = "worldir-eir", path = "../eir" }
+step = { package = "worldir-step", path = "../step" }
+mesh = { package = "worldir-mesh", path = "../mesh" }
+blake3 = { workspace = true }
+serde = { workspace = true }
+catalog = { package = "worldir-catalog", path = "../catalog" }
+
+[lib]
+name = "passes"

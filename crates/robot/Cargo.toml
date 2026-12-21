@@ -1,0 +1,14 @@
+[package]
+name = "worldir-robot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "What it would take, mechanically, to assemble a compiled assembly"
+
+[dependencies]
+eir = { package = "worldir-eir", path = "../eir" }
+serde = { workspace = true }
+
+[lib]
+name = "robot"

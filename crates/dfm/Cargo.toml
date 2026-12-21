@@ -1,0 +1,14 @@
+[package]
+name = "worldir-dfm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Design-for-manufacture rules over compiled EIR"
+
+[dependencies]
+serde = { workspace = true }
+eir = { package = "worldir-eir", path = "../eir" }
+
+[lib]
+name = "dfm"

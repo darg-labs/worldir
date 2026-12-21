@@ -1,0 +1,14 @@
+[package]
+name = "worldir-eir"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Engineering Intermediate Representation: typed entities, refs, canonical hashing"
+
+[dependencies]
+serde = { workspace = true }
+blake3 = { workspace = true }
+
+[lib]
+name = "eir"
