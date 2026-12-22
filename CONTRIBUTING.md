@@ -21,14 +21,18 @@ scripts/fetch-catalog.sh && scripts/fetch-corpus.sh
 scripts/run-gates.sh receipts/$(date +%F)-my-run
 ```
 
-## Finding something to work on
+## Where to start
 
-- [Good first issues](https://github.com/darg-labs/worldir/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22):
-  small, with pointers to the files involved.
-- [ROADMAP.md](ROADMAP.md) groups every open issue by Now, Next and Later.
-- The [Darg Labs roadmap board](https://github.com/orgs/darg-labs/projects/1) shows them across
-  all Darg Labs projects, and the [track threads](https://github.com/orgs/darg-labs/discussions/9)
-  group work by interest (robotics integration, benchmarks and data, and others).
+New to worldir? Pick an issue from one of these lists; each names the files involved and what "done" means. [ROADMAP.md](ROADMAP.md) groups every open issue by Now, Next and Later.
+
+- **[Good first issues](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)**: small, self-contained, with the files to read named in the issue. Across every Darg Labs repository: [org-wide search](https://github.com/issues?q=is%3Aissue+is%3Aopen+org%3Adarg-labs+label%3A%22good+first+issue%22).
+- **[Help wanted](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)**: larger pieces where outside expertise (robotics, simulation, hardware) helps most.
+- **[Research](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22research%22)** and **[benchmark](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22benchmark%22)** issues: each states what to measure and keeps a sealed split for the final run.
+- **By track.** Every issue carries exactly one `track:` label, so you can follow the area you know:
+  [`track: robotics-integration`](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22track%3A+robotics-integration%22) (ROS 2, LeRobot, hardware, CAD and simulator adapters),
+  [`track: benchmarks-and-data`](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22track%3A+benchmarks-and-data%22) (sealed evaluation, datasets, baselines, receipts and licensing),
+  [`track: curation`](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22track%3A+curation%22) (no-code: docs review, lists, dataset and licence checks).
+  The same labels are used in every Darg Labs repository; see the [roadmap board](https://github.com/orgs/darg-labs/projects/1) and the [track threads](https://github.com/orgs/darg-labs/discussions/9).
 
 **To claim an issue, comment on it** saying you are taking it. If you go quiet for two weeks we
 may hand it to someone else; say so if you need longer. For anything bigger than the issue
