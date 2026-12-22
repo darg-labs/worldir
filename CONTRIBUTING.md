@@ -1,0 +1,75 @@
+# Contributing to worldir
+
+Thanks for helping. worldir is a small Rust workspace with offline tests, so most changes can be
+built, tested and reviewed on a laptop without downloading any CAD.
+
+## Set up and test (three commands)
+
+```sh
+git clone https://github.com/darg-labs/worldir && cd worldir
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings && cargo fmt --all -- --check
+```
+
+That runs every unit test and the end-to-end tests over the synthetic fixtures, including the
+MCP server over stdio. You need a stable Rust toolchain (1.89 or newer) and nothing else.
+
+To run the benchmark gates on the real corpus (about 72 MB to download, 430 MB unpacked; CPU only):
+
+```sh
+scripts/fetch-catalog.sh && scripts/fetch-corpus.sh
+scripts/run-gates.sh receipts/$(date +%F)-my-run
+```
+
+## Finding something to work on
+
+- [Good first issues](https://github.com/darg-labs/worldir/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22):
+  small, with pointers to the files involved.
+- [ROADMAP.md](ROADMAP.md) groups every open issue by Now, Next and Later.
+- The [Darg Labs roadmap board](https://github.com/orgs/darg-labs/projects/1) shows them across
+  all Darg Labs projects, and the [track threads](https://github.com/orgs/darg-labs/discussions/9)
+  group work by interest (robotics integration, benchmarks and data, and others).
+
+**To claim an issue, comment on it** saying you are taking it. If you go quiet for two weeks we
+may hand it to someone else; say so if you need longer. For anything bigger than the issue
+describes, start a thread in [Discussions](https://github.com/orgs/darg-labs/discussions) first.
+
+## The quality bar
+
+worldir answers questions an agent or an engineer may act on, so it holds itself to a few rules.
+
+- **Receipts for every number.** A number in the README needs a row in [CLAIMS.md](CLAIMS.md)
+  pointing at a committed receipt under `receipts/`, produced by `scripts/run-gates.sh` from a
+  clean commit. Never edit a receipt; produce a new one.
+- **Held-out data is never used for selection.** An assembly added as a test is the
+  equivalent of a sealed seed: run it once, after the change is final, and report what it gives.
+  Do not compare variants on it, and do not tune on a benchmark assembly and then quote that
+  assembly.
+- **Abstain rather than guess.** When the evidence does not decide something, the output says
+  `unknown` or lists an abstention with its reason. A pass that fills a gap with a plausible
+  default is a bug.
+- **Determinism.** Same file, same output, byte for byte. `worldir determinism` checks it.
+  Changing what is hashed or how ids are laid out needs an IR version bump.
+- **Keep "What doesn't work yet" honest.** If your change removes a limitation, update that
+  section of the README. If it adds one, write it down there.
+- **No third-party CAD in the repository.** Tests use the synthetic fixtures from
+  `scripts/make-fixtures.py`. Real assemblies are fetched by script, pinned by SHA-256, with
+  their licence recorded in [NOTICE](NOTICE).
+
+## Pull requests
+
+- **CI must be green**: fmt, clippy with `-D warnings`, tests, the fixture check and the MCP smoke
+  test.
+- **Keep PRs small** and about one thing. A refactor and a behaviour change are two PRs.
+- Add a test for every behaviour change. End-to-end tests live in `crates/cli/tests/e2e.rs`.
+- If you change a JSON output, update [docs/json-output.md](docs/json-output.md). Adding a field
+  is fine within `v1`; renaming or removing one needs a new schema version.
+- British spelling and plain words in docs and messages.
+
+## Licence
+
+There is no CLA and no DCO sign-off. By contributing you agree that your contribution is
+licensed under the repository's licence, MIT OR Apache-2.0, at the user's option.
+
+By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security
+issues privately as described in [SECURITY.md](SECURITY.md).
