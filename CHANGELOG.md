@@ -7,11 +7,6 @@ version may change the IR, the JSON output schemas or the CLI.
 
 ## [Unreleased]
 
-### Added
-
-- OpenSSF Scorecard workflow, Dependabot for GitHub Actions and Cargo, and
-  GitHub Actions pinned to full commit SHAs.
-
 ## [0.1.0] - 2026-12-22
 
 The initial public release. worldir is a deterministic compiler and CLI that
@@ -59,9 +54,16 @@ answer citing the IR entities it came from.
 - CI: `cargo fmt`, `clippy -D warnings`, unit and offline end-to-end tests,
   byte-for-byte fixture regeneration, an MCP smoke test against the built
   binary, manifest checks and an MSRV (Rust 1.89) build.
-- README, CLAIMS, [roadmap](ROADMAP.md), design records in
-  [docs/adr](docs/adr), contributing guide, security policy and code of
-  conduct.
+- README, CLAIMS, [roadmap](ROADMAP.md) in which every line is an issue,
+  design records in [docs/adr](docs/adr), a contributing guide with a Where
+  to start section, security policy and code of conduct.
+
+### Security
+
+- OpenSSF Scorecard workflow, Dependabot for GitHub Actions and Cargo, and
+  GitHub Actions pinned to full commit SHAs.
+- Vulnerabilities are reported privately through GitHub's private
+  vulnerability reporting ([SECURITY.md](SECURITY.md)).
 
 ### Known limitations
 
