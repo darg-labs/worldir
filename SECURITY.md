@@ -4,7 +4,7 @@
 
 Please report vulnerabilities privately through **GitHub private vulnerability reporting**. Open
 the **Security** tab of this repository and choose **Report a vulnerability**
-(`https://github.com/darg-labs/worldir/security/advisories/new`). Only maintainers can see the
+(<https://github.com/darg-labs/worldir/security/advisories/new>). Only maintainers can see the
 report. Do not put vulnerability details in public issues, pull requests or discussions.
 
 Please include the commit you tested, the command or MCP tool involved, a file that reproduces
