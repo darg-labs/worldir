@@ -1,7 +1,7 @@
 //! Finding the standard-part tables without the binary carrying them.
 //!
 //! The fastener tables the matcher reads are FreeCAD FastenersWB `FsData/*.csv`, which are
-//! GPL-2.0. Embedding them would make this MIT/Apache binary a derived work of GPL data, so the
+//! LGPL-2.1. Embedding them would put LGPL data inside this MIT/Apache binary, so the
 //! binary ships none of them: `scripts/fetch-catalog.sh` downloads a pinned copy, checked by
 //! SHA256, into a cache directory, and this module finds it. The ISO 15 bearing boundary
 //! dimensions are plain dimension data and are compiled in.

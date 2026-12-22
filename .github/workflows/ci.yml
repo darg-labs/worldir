@@ -71,3 +71,12 @@ jobs:
           key: msrv
       - name: cargo build --workspace
         run: cargo build --workspace
+
+  cargo-deny:
+    name: Dependency licences (cargo-deny)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check licenses

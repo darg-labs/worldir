@@ -72,8 +72,10 @@ worldir answers questions an agent or an engineer may act on, so it holds itself
 
 ## Licence
 
-There is no CLA and no DCO sign-off. By contributing you agree that your contribution is
-licensed under the repository's licence, MIT OR Apache-2.0, at the user's option.
+There is no CLA and no DCO sign-off. Unless you explicitly state otherwise, any contribution
+intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license,
+shall be dual licensed under MIT OR Apache-2.0, as in the [README](README.md#licence), without
+any additional terms or conditions.
 
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security
 issues privately as described in [SECURITY.md](SECURITY.md).
