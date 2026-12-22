@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/darg-labs/worldir/actions/workflows/ci.yml/badge.svg)](https://github.com/darg-labs/worldir/actions/workflows/ci.yml)
 [![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue)](#licence)
+[![Latest release](https://img.shields.io/github/v/release/darg-labs/worldir?include_prereleases&sort=semver)](https://github.com/darg-labs/worldir/releases)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/darg-labs/worldir/badge)](https://scorecard.dev/viewer/?uri=github.com/darg-labs/worldir)
 [![Rust 1.89+](https://img.shields.io/badge/rust-1.89%2B-orange)](Cargo.toml)
 
 [Quickstart](#quickstart) · [Results](#results) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)

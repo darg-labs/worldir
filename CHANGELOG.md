@@ -1,0 +1,86 @@
+# Changelog
+
+All notable changes to worldir are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, a minor
+version may change the IR, the JSON output schemas or the CLI.
+
+## [Unreleased]
+
+### Added
+
+- OpenSSF Scorecard workflow, Dependabot for GitHub Actions and Cargo, and
+  GitHub Actions pinned to full commit SHAs.
+
+## [0.1.0] - 2026-12-22
+
+The initial public release. worldir is a deterministic compiler and CLI that
+reads a STEP assembly the way a robot needs to: it compiles the file into a
+layered engineering IR and derives screw-by-screw assembly operations, the
+robot cell the assembly needs and manufacturability findings, with every
+answer citing the IR entities it came from.
+
+### Added
+
+- **Compiler and IR.** A STEP (AP214/AP242 geometry and assembly structure)
+  reader and a layered IR: L0 geometry (parts with geometric hashes,
+  instances, placements, analytic faces), L1 features (holes and shafts with
+  axis, diameter, depth and tap-drill thread hints), L2 interfaces (coaxial
+  relations with measured fits, fastener stacks, bearing seats), L3 assembly
+  (screw and place operations) and L4 identity (ISO metric fasteners and
+  ISO 15 bearings, or your own table). See [docs/ir.md](docs/ir.md).
+- **Derived views.** `worldir cell` (reach, repeatability, degrees of freedom,
+  drivers and which robot classes qualify), `worldir dfm` (thread engagement,
+  edge distance, hole spacing), `worldir advise` (screws too short for their
+  grip, and where fewer screw lengths would do) and `worldir explain` (any
+  entity by id, with its evidence).
+- **CLI.** `compile`, `parts`, `features`, `interfaces`, `ops`, `cell`, `dfm`,
+  `advise`, `explain`, `mcp`, `determinism` and `bench`, with `--json` on
+  every command, `--catalog`, `--identities`, `--identity none` and
+  `--strip-names`. Quiet exit on a closed pipe. Fully offline and
+  deterministic.
+- **For agents.** A read-only MCP server (`worldir mcp`) with nine tools,
+  including `fastener_operations`, `cell_requirements` and
+  `fastener_advice`; an Agent Skill; a Claude Code plugin; and a Codex
+  snippet. Answers cite entity ids and list what was abstained on.
+- **Benchmark gates and receipt.** `worldir bench` scores standard-part
+  identity (T1), bill of materials (T2) and fastener stacks (T3) on a
+  labelled assembly with every name stripped at the parser. Receipt
+  [`receipts/2026-12-21-voron-gates/`](receipts/2026-12-21-voron-gates/README.md)
+  on two complete open-source printers, CPU only, one core: T1 **99.5%**
+  (Voron 2.4, 435 of 437) and **96.9%** (Voron Trident, 63 of 65); T2 BOM
+  line F1 97.6% and 100.0%; T3 fastener-stack F1 89.9% and 91.5%; identical
+  shape hashes across two compiles for every part; the 241 MB Voron 2.4 file
+  compiles in 6.6 s. Every number has a row in [CLAIMS.md](CLAIMS.md).
+- **Data hygiene.** No third-party CAD or catalogue data in the repository:
+  fastener tables and benchmark files are fetched by scripts at pinned
+  commits and checked by SHA-256; test fixtures are synthetic and generated
+  by [`scripts/make-fixtures.py`](scripts/make-fixtures.py).
+- CI: `cargo fmt`, `clippy -D warnings`, unit and offline end-to-end tests,
+  byte-for-byte fixture regeneration, an MCP smoke test against the built
+  binary, manifest checks and an MSRV (Rust 1.89) build.
+- README, CLAIMS, [roadmap](ROADMAP.md), design records in
+  [docs/adr](docs/adr), contributing guide, security policy and code of
+  conduct.
+
+### Known limitations
+
+- No collision, reachability or grasp checks; no robot model.
+- No payload or mass from geometry: STEP stores no volume and worldir has no
+  solid kernel ([#6](https://github.com/darg-labs/worldir/issues/6)).
+- Assembly order is partial: only "place the clamped parts before driving the
+  screw" ([#7](https://github.com/darg-labs/worldir/issues/7)).
+- L1 finds holes and shafts only; no counterbores or countersinks
+  ([#1](https://github.com/darg-labs/worldir/issues/1)).
+- Tolerances, PMI and materials in STEP are ignored
+  ([#14](https://github.com/darg-labs/worldir/issues/14)); STEP only, the STL
+  front end is not wired into the CLI
+  ([#9](https://github.com/darg-labs/worldir/issues/9)).
+- The benchmark is two machines from one open-hardware project
+  ([#4](https://github.com/darg-labs/worldir/issues/4)); every T1 miss is a
+  cap screw matched one standard length short
+  ([#2](https://github.com/darg-labs/worldir/issues/2)).
+- No prebuilt binaries; build from source with Rust 1.89 or later.
+
+[Unreleased]: https://github.com/darg-labs/worldir/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/darg-labs/worldir/releases/tag/v0.1.0
