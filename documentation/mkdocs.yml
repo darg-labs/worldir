@@ -1,0 +1,86 @@
+site_name: worldir
+site_description: Reads a CAD assembly the way a robot needs to, compiling a STEP file into a layered engineering IR with assembly operations, robot-cell requirements and manufacturability findings.
+site_url: https://darg-labs.github.io/worldir/
+copyright: A Darg Labs project · Scotland, UK
+
+repo_name: darg-labs/worldir
+repo_url: https://github.com/darg-labs/worldir
+edit_uri: edit/main/
+
+# Most pages are symlinks to the README, docs/ and other files in the
+# repository; hooks.py points their relative links at the site or at GitHub.
+hooks:
+  - hooks.py
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - For agents:
+      - Agents: agents.md
+      - MCP server: mcp.md
+      - Agent Skill: agent-skill.md
+  - Reference:
+      - The IR: ir.md
+      - JSON output: json-output.md
+      - Rust API: rust-api.md
+  - Results:
+      - Claims: claims.md
+      - Benchmark protocol: benchmarks.md
+  - Design decisions:
+      - "ADR-0003: entity graph over a kernel": adr/0003-entity-graph-over-kernel.md
+      - "ADR-0007: name-stripped evaluation": adr/0007-name-stripped-eval.md
+  - Project:
+      - Roadmap: roadmap.md
+      - Changelog: changelog.md
+      - Contributing: contributing.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/darg-labs/worldir
+    - icon: fontawesome/solid/comments
+      link: https://github.com/orgs/darg-labs/discussions
+      name: Darg Labs discussions

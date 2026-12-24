@@ -7,6 +7,12 @@ version may change the IR, the JSON output schemas or the CLI.
 
 ## [Unreleased]
 
+### Added
+
+- Documentation site at https://darg-labs.github.io/worldir/ (README, agents,
+  MCP server, Agent Skill, the IR, JSON output, claims, benchmark protocol and
+  ADRs), built with `mkdocs build --strict` by `.github/workflows/docs.yml`.
+
 ## [0.1.0] - 2026-12-22
 
 The initial public release. worldir is a deterministic compiler and CLI that

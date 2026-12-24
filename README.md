@@ -3,12 +3,13 @@
 **worldir reads a CAD assembly the way a robot needs to. It compiles a STEP file into a layered engineering IR (geometry, features, interfaces, assembly) and derives the screw-by-screw assembly operations, the robot cell the assembly needs, and its manufacturability findings, with every answer citing the IR entities it came from.**
 
 [![CI](https://github.com/darg-labs/worldir/actions/workflows/ci.yml/badge.svg)](https://github.com/darg-labs/worldir/actions/workflows/ci.yml)
+[![docs](https://github.com/darg-labs/worldir/actions/workflows/docs.yml/badge.svg)](https://darg-labs.github.io/worldir/)
 [![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue)](#licence)
 [![Latest release](https://img.shields.io/github/v/release/darg-labs/worldir?include_prereleases&sort=semver)](https://github.com/darg-labs/worldir/releases)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/darg-labs/worldir/badge)](https://scorecard.dev/viewer/?uri=github.com/darg-labs/worldir)
 [![Rust 1.89+](https://img.shields.io/badge/rust-1.89%2B-orange)](Cargo.toml)
 
-[Quickstart](#quickstart) · [Results](#results) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
+[Docs](https://darg-labs.github.io/worldir/) · [Quickstart](#quickstart) · [Results](#results) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
 
 **Integrations:** read-only [MCP server](docs/mcp.md) · Claude Code plugin · Codex · an Agent Skill. **Contribute:** [robotics integration engineer track](https://github.com/orgs/darg-labs/discussions/15) · [good first issues](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
 
