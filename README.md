@@ -10,6 +10,8 @@
 
 [Quickstart](#quickstart) · [Results](#results) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
 
+**Integrations:** read-only [MCP server](docs/mcp.md) · Claude Code plugin · Codex · an Agent Skill. **Contribute:** [robotics integration engineer track](https://github.com/orgs/darg-labs/discussions/15) · [good first issues](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
+
 worldir is the open core of [WorldIR](https://www.worldir.net), an open-research project from
 Darg Labs on physical and industrial AI.
 
