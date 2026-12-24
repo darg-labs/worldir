@@ -59,7 +59,7 @@ jobs:
         run: python3 -I -c "import json; [json.load(open(f)) for f in ('.mcp.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json')]"
 
   mcp-sdk-clients:
-    name: MCP SDK clients (Python ${{ matrix.mcp }}, TypeScript)
+    name: MCP SDK clients (Python mcp ${{ matrix.mcp }}; TypeScript on the 2.4.1 leg)
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
