@@ -15,6 +15,14 @@ version may change the IR, the JSON output schemas or the CLI.
 - Documentation site at https://darg-labs.github.io/worldir/ (README, agents,
   MCP server, Agent Skill, the IR, JSON output, claims, benchmark protocol and
   ADRs), built with `mkdocs build --strict` by `.github/workflows/docs.yml`.
+- **MCP clients.** Copy-paste configs for Claude Desktop, VS Code, Cursor,
+  Gemini CLI and Codex ([`examples/mcp-clients/`](examples/mcp-clients),
+  [docs/agents.md](docs/agents.md)), and a CI job that drives `worldir mcp`
+  with the official MCP client libraries: the Python SDK (`mcp` 1.30.0 and
+  2.4.1) and the TypeScript SDK (`@modelcontextprotocol/sdk` 1.32.3, locked),
+  each completing the handshake, listing the nine tools, calling
+  `fastener_operations` and `explain`, and getting an `isError` result for a
+  missing file ([`tests/mcp-clients/`](tests/mcp-clients)).
 
 ## [0.1.0] - 2026-12-22
 

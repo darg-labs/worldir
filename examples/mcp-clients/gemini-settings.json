@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "worldir": {
+      "command": "worldir",
+      "args": ["mcp"],
+      "trust": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "worldir": {
+      "type": "stdio",
+      "command": "worldir",
+      "args": ["mcp"]
+    }
+  }
+}

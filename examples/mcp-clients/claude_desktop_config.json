@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "worldir": {
+      "command": "/ABSOLUTE/PATH/TO/worldir",
+      "args": ["mcp"]
+    }
+  }
+}

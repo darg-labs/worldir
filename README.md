@@ -11,7 +11,7 @@
 
 [Docs](https://darg-labs.github.io/worldir/) · [Quickstart](#quickstart) · [Results](#results) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
 
-**Integrations:** read-only [MCP server](docs/mcp.md) · Claude Code plugin · Codex · an Agent Skill. **Contribute:** [robotics integration engineer track](https://github.com/orgs/darg-labs/discussions/15) · [good first issues](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
+**Integrations:** read-only [MCP server](docs/mcp.md), tested in CI with the official Python and TypeScript MCP SDKs · [configs](docs/agents.md) for Claude Code (plugin), Claude Desktop, VS Code, Cursor, Codex and Gemini CLI · an Agent Skill. **Contribute:** [robotics integration engineer track](https://github.com/orgs/darg-labs/discussions/15) · [good first issues](https://github.com/darg-labs/worldir/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
 
 worldir is the open core of [WorldIR](https://www.worldir.net), an open-research project from
 Darg Labs on physical and industrial AI.
@@ -125,6 +125,7 @@ global flags
 | **Agent Skill** | [`skills/worldir/SKILL.md`](skills/worldir/SKILL.md): when to use worldir and how to report its answers |
 | **Claude Code plugin** | this repository is one: [`.claude-plugin/`](.claude-plugin/plugin.json) wires the MCP server and the skill. `/plugin marketplace add ./worldir` then `/plugin install worldir@worldir` |
 | **Codex** | `[mcp_servers.worldir]` with `command = "worldir"` and `args = ["mcp"]` in `~/.codex/config.toml`, plus the snippet in [AGENTS.md](AGENTS.md) |
+| **Claude Desktop, VS Code, Cursor, Gemini CLI** | copy-paste configs in [`examples/mcp-clients/`](examples/mcp-clients), explained in [docs/agents.md](docs/agents.md). CI drives the server with the official Python and TypeScript MCP SDKs ([`tests/mcp-clients/`](tests/mcp-clients)) |
 
 Two rules hold for every answer: entities are cited by id, so a claim can be checked with
 `explain`; and whatever the evidence does not support is listed under `abstentions` instead of

@@ -1,0 +1,3 @@
+[mcp_servers.worldir]
+command = "worldir"
+args = ["mcp"]

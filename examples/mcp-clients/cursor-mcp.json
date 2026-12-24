@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "worldir": {
+      "command": "worldir",
+      "args": ["mcp"]
+    }
+  }
+}

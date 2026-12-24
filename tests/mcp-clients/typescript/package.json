@@ -1,0 +1,13 @@
+{
+  "name": "worldir-mcp-typescript-client-test",
+  "private": true,
+  "description": "Drives `worldir mcp` with the official MCP TypeScript SDK client (CI only).",
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "test": "node client.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  }
+}

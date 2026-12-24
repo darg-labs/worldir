@@ -5,7 +5,7 @@ the same JSON ([json-output.md](json-output.md)).
 
 | Surface | What it is | Best for |
 |---|---|---|
-| MCP server | `worldir mcp`, nine read-only tools over stdio ([mcp.md](mcp.md)) | any MCP client: Claude Code, Claude Desktop, Codex, Cursor |
+| MCP server | `worldir mcp`, nine read-only tools over stdio ([mcp.md](mcp.md)) | any MCP client: Claude Code, Claude Desktop, Codex, Cursor, VS Code, Gemini CLI |
 | Agent Skill | [`skills/worldir/SKILL.md`](../skills/worldir/SKILL.md): when to reach for worldir and how to read its answers | agents that load skills, with or without MCP |
 | CLI | `worldir <command> FILE.step --json` | shells, scripts, CI, agents with only a terminal |
 
@@ -48,6 +48,79 @@ args = ["mcp"]
 
 and paste the snippet from [AGENTS.md](../AGENTS.md#using-worldir-from-another-project-codex)
 into the `AGENTS.md` of the project that holds your CAD, so Codex knows when to use it.
+
+## Claude Desktop
+
+Claude Desktop starts servers listed in `claude_desktop_config.json` (Settings → Developer →
+Edit Config): `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS,
+`%APPDATA%\Claude\claude_desktop_config.json` on Windows. Desktop apps do not see your shell's
+`PATH`, so give the absolute path (`which worldir`, usually `~/.cargo/bin/worldir`, written out
+in full):
+
+```json
+{
+  "mcpServers": {
+    "worldir": { "command": "/ABSOLUTE/PATH/TO/worldir", "args": ["mcp"] }
+  }
+}
+```
+
+Restart Claude Desktop after editing. File: [`examples/mcp-clients/claude_desktop_config.json`](../examples/mcp-clients/claude_desktop_config.json).
+
+## VS Code (GitHub Copilot agent mode)
+
+Put this in `.vscode/mcp.json` in the workspace that holds your CAD (or run **MCP: Add Server**
+from the command palette). VS Code uses a `servers` key and an explicit `type`:
+
+```json
+{
+  "servers": {
+    "worldir": { "type": "stdio", "command": "worldir", "args": ["mcp"] }
+  }
+}
+```
+
+File: [`examples/mcp-clients/vscode-mcp.json`](../examples/mcp-clients/vscode-mcp.json).
+
+## Cursor
+
+Project-level `.cursor/mcp.json`, or `~/.cursor/mcp.json` for every project:
+
+```json
+{ "mcpServers": { "worldir": { "command": "worldir", "args": ["mcp"] } } }
+```
+
+File: [`examples/mcp-clients/cursor-mcp.json`](../examples/mcp-clients/cursor-mcp.json).
+
+## Gemini CLI
+
+Add the server to `~/.gemini/settings.json` (or `.gemini/settings.json` in a project):
+
+```json
+{ "mcpServers": { "worldir": { "command": "worldir", "args": ["mcp"] } } }
+```
+
+File: [`examples/mcp-clients/gemini-settings.json`](../examples/mcp-clients/gemini-settings.json).
+The Codex snippet above is also in [`examples/mcp-clients/codex-config.toml`](../examples/mcp-clients/codex-config.toml).
+
+## MCP Inspector
+
+To poke at the tools by hand in a browser, run the official inspector against the binary:
+
+```sh
+npx @modelcontextprotocol/inspector worldir --catalog tests/fixtures/catalog mcp
+```
+
+## What is tested
+
+CI drives the server with the official MCP client libraries, the ones most of the apps above are
+built on: the Python SDK (`mcp` 1.30.0 and 2.4.1, including 2.x's high-level `mcp.Client`) and
+the TypeScript SDK (`@modelcontextprotocol/sdk` 1.32.3). Each one completes the handshake, lists
+the nine tools, calls `fastener_operations`, resolves a cited id with `explain` and gets an
+`isError` result for a missing file
+([`tests/mcp-clients/`](../tests/mcp-clients)). CI also checks that every example config above
+parses and starts `worldir mcp`. The desktop and editor apps themselves are not run in CI; their
+config formats follow each app's documentation.
 
 ## Any other MCP client
 

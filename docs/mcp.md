@@ -72,4 +72,11 @@ A minimal session:
 The end-to-end test `mcp_server_answers_over_stdio_with_cited_ids` in `crates/cli/tests/e2e.rs` runs this
 exchange on every CI build.
 
-To connect the server to Claude Code, Codex or another client, see [agents.md](agents.md).
+The same session is also run through the official MCP client libraries on every CI build: the
+Python SDK (`mcp` 1.30.0 and 2.4.1) and the TypeScript SDK (`@modelcontextprotocol/sdk` 1.32.3),
+in [`tests/mcp-clients/`](../tests/mcp-clients). Both SDKs offer a newer protocol version
+than the server knows (`2025-11-25`); the server answers `2025-06-18` and both accept it.
+
+To connect the server to Claude Code, Claude Desktop, VS Code, Cursor, Codex, Gemini CLI or
+another client, see [agents.md](agents.md); copy-paste configs are in
+[`examples/mcp-clients/`](../examples/mcp-clients).

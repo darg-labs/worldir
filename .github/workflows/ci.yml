@@ -58,6 +58,41 @@ jobs:
       - name: plugin and MCP manifests parse
         run: python3 -I -c "import json; [json.load(open(f)) for f in ('.mcp.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json')]"
 
+  mcp-sdk-clients:
+    name: MCP SDK clients (Python ${{ matrix.mcp }}, TypeScript)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mcp: ["1.30.0", "2.4.1"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: mcp-sdk
+      - name: cargo build --bin worldir
+        run: cargo build --bin worldir
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Python SDK client (mcp ${{ matrix.mcp }})
+        run: uv run --no-project --with "mcp==${{ matrix.mcp }}" python -I tests/mcp-clients/python_sdk_client.py target/debug/worldir .
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: matrix.mcp == '2.4.1'
+        with:
+          node-version: "22"
+      - name: TypeScript SDK client (@modelcontextprotocol/sdk, locked)
+        if: matrix.mcp == '2.4.1'
+        working-directory: tests/mcp-clients/typescript
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node client.mjs ../../../target/debug/worldir ../../..
+      - name: example client configs parse and start worldir mcp
+        run: python3 -I examples/mcp-clients/check_configs.py
+
   msrv:
     name: MSRV (1.89)
     runs-on: ubuntu-24.04
