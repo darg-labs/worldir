@@ -230,6 +230,14 @@ Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
 dual licensed as above, without any additional terms or conditions.
 
+## More from Darg Labs
+
+- [ettle](https://github.com/darg-labs/ettle) ([docs](https://darg-labs.github.io/ettle/)): the project and system-integration hub for robotics programmes (CLI + MCP).
+- [graith](https://github.com/darg-labs/graith) ([docs](https://darg-labs.github.io/graith/)): packages for robot skills: a policy, its safety envelope and its evaluation receipts in one bundle.
+- [haud](https://github.com/darg-labs/haud) ([docs](https://darg-labs.github.io/haud/)): a safety shield for robot policies: answer-set rules checked before every action.
+- [rus](https://github.com/darg-labs/rus) ([docs](https://darg-labs.github.io/rus/)): a Rust robotics runtime where an LLM plans, RL policies act and an answer-set shield checks every step.
+- Questions, ideas and show-and-tell: [Darg Labs discussions](https://github.com/orgs/darg-labs/discussions)
+
 ---
 
 <sub>A Darg Labs project · Scotland, UK · <a href="https://github.com/darg-labs">github.com/darg-labs</a></sub>

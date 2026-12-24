@@ -9,6 +9,8 @@ version may change the IR, the JSON output schemas or the CLI.
 
 ### Added
 
+- README: a "More from Darg Labs" section linking related Darg Labs projects
+  and their docs.
 - `CITATION.cff` for citing worldir (GitHub's "Cite this repository").
 - Documentation site at https://darg-labs.github.io/worldir/ (README, agents,
   MCP server, Agent Skill, the IR, JSON output, claims, benchmark protocol and
