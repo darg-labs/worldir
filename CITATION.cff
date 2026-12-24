@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use worldir, please cite it as below."
+type: software
+title: "worldir: compiles CAD (STEP) assemblies into a typed engineering IR for robots and AI agents"
+authors:
+  - name: "the Darg Labs contributors"
+version: "0.1.0"
+date-released: "2026-12-22"
+repository-code: "https://github.com/darg-labs/worldir"
+url: "https://darg-labs.github.io/worldir/"
+license:
+  - MIT
+  - Apache-2.0
+abstract: >-
+  worldir reads a CAD assembly the way a robot needs to. It compiles a STEP
+  file into a layered engineering IR (geometry, features, interfaces,
+  assembly) and derives the screw-by-screw assembly operations, the robot cell
+  the assembly needs, and its manufacturability findings, with every answer
+  citing the IR entities it came from.
+keywords:
+  - cad
+  - step
+  - compiler
+  - robotic-assembly
+  - assembly-planning
+  - dfm
+  - robotics
