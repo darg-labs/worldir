@@ -45,5 +45,6 @@ comment on its issue (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 - Export an assembly to OpenUSD with physics and fastener metadata for Isaac Sim. [#28](https://github.com/darg-labs/worldir/issues/28)
 - A FreeCAD workbench that runs worldir on the open document and highlights cited entities. [#29](https://github.com/darg-labs/worldir/issues/29)
 - Fetch Onshape assemblies as STEP through its REST API, pinned to a version, and compile them. [#30](https://github.com/darg-labs/worldir/issues/30)
+- Serve the MCP tools over Streamable HTTP (`worldir mcp --http`), loopback by default. [#37](https://github.com/darg-labs/worldir/issues/37)
 - Measure whether agents answer assembly questions better with worldir's MCP tools. [#35](https://github.com/darg-labs/worldir/issues/35)
 - Find out whether set screws can be told apart from dowel pins by geometry. [#36](https://github.com/darg-labs/worldir/issues/36)
