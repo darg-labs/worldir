@@ -362,7 +362,7 @@ dependencies = [
 
 [[package]]
 name = "worldir"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -383,14 +383,14 @@ dependencies = [
 
 [[package]]
 name = "worldir-advise"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "worldir-catalog"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -402,7 +402,7 @@ dependencies = [
 
 [[package]]
 name = "worldir-dfm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "worldir-eir",
@@ -410,7 +410,7 @@ dependencies = [
 
 [[package]]
 name = "worldir-eir"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake3",
  "serde",
@@ -418,7 +418,7 @@ dependencies = [
 
 [[package]]
 name = "worldir-fingerprint"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -427,14 +427,14 @@ dependencies = [
 
 [[package]]
 name = "worldir-mesh"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
 ]
 
 [[package]]
 name = "worldir-passes"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -448,7 +448,7 @@ dependencies = [
 
 [[package]]
 name = "worldir-robot"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "worldir-eir",
@@ -456,7 +456,7 @@ dependencies = [
 
 [[package]]
 name = "worldir-step"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "encoding_rs",

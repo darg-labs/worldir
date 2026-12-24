@@ -24,7 +24,7 @@ Every object except `determinism` and `bench` starts with:
 ```json
 {
   "schema": "worldir.<command>.v1",
-  "compiler": { "name": "worldir", "version": "0.1.0", "ir": "eir-0.1", "pipeline": 3 },
+  "compiler": { "name": "worldir", "version": "0.1.1", "ir": "eir-0.1", "pipeline": 3 },
   "source": { "file": "plate_bracket.step", "bytes": 23006, "blake3": "300a89da…" },
   "identity": {
     "providers": ["catalog"],

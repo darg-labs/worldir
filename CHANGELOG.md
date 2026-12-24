@@ -7,6 +7,8 @@ version may change the IR, the JSON output schemas or the CLI.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
 ### Added
 
 - README: a "More from Darg Labs" section linking related Darg Labs projects
@@ -23,6 +25,21 @@ version may change the IR, the JSON output schemas or the CLI.
   each completing the handshake, listing the nine tools, calling
   `fastener_operations` and `explain`, and getting an `isError` result for a
   missing file ([`tests/mcp-clients/`](tests/mcp-clients)).
+
+### Changed
+
+- Licensing: the README and CONTRIBUTING use the standard MIT OR Apache-2.0
+  wording with the contribution clause and say that receipts and test
+  fixtures follow the code licence; CI checks dependency licences with
+  `cargo deny check licenses` (`deny.toml`).
+- CI uses `actions/checkout` 7.0.1
+  ([#17](https://github.com/darg-labs/worldir/pull/17)).
+
+### Fixed
+
+- The catalogue module's documentation names the FreeCAD FastenersWB `FsData`
+  licence as LGPL-2.1, as `NOTICE` does, not GPL-2.0. The binary still ships
+  none of those tables.
 
 ## [0.1.0] - 2026-12-22
 
@@ -101,5 +118,6 @@ answer citing the IR entities it came from.
   ([#2](https://github.com/darg-labs/worldir/issues/2)).
 - No prebuilt binaries; build from source with Rust 1.89 or later.
 
-[Unreleased]: https://github.com/darg-labs/worldir/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/darg-labs/worldir/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/darg-labs/worldir/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/darg-labs/worldir/releases/tag/v0.1.0
