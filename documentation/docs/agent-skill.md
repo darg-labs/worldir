@@ -1,1 +1,0 @@
-../../skills/worldir/SKILL.md

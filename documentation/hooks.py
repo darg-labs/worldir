@@ -1,12 +1,13 @@
 """MkDocs hook for this site.
 
-Most pages under documentation/docs/ are symlinks to files elsewhere in the
-repository (the README, docs/, CHANGELOG.md, ...), so the repository stays the
-single source. This hook resolves each page's relative links from the real
+The site is built from files that already live in the repository (the README,
+docs/, CHANGELOG.md, ...), so they have a single source. PAGES maps a path in
+the site to the repository file or folder it comes from; this hook adds those
+files to the build, then resolves each page's relative links from the real
 location of its source file: a link to a file that is also part of the site
 points at that page or asset, and a link to any other file or folder of the
-repository points at it on GitHub. It also sets each page's "edit" button to
-the real file.
+repository points at it on GitHub. Each page's "edit" button opens the real
+file.
 """
 
 from __future__ import annotations
@@ -15,8 +16,27 @@ import os
 import posixpath
 import re
 
+from mkdocs.structure.files import File
+
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), ".."))
 BRANCH = "main"
+
+# path in the site -> file or folder in the repository
+PAGES = {
+    "adr": "docs/adr",
+    "agent-skill.md": "skills/worldir/SKILL.md",
+    "agents.md": "docs/agents.md",
+    "assets": "docs/assets",
+    "benchmarks.md": "docs/benchmarks.md",
+    "changelog.md": "CHANGELOG.md",
+    "claims.md": "CLAIMS.md",
+    "contributing.md": "CONTRIBUTING.md",
+    "index.md": "README.md",
+    "ir.md": "docs/ir.md",
+    "json-output.md": "docs/json-output.md",
+    "mcp.md": "docs/mcp.md",
+    "roadmap.md": "ROADMAP.md",
+}
 
 # real path of every site file -> its File object
 _site: dict = {}
@@ -34,6 +54,16 @@ def _repo_rel(path: str) -> str | None:
 
 
 def on_files(files, config, **kwargs):
+    for dest, src in PAGES.items():
+        real = os.path.join(ROOT, src)
+        if os.path.isdir(real):
+            for dirpath, _, names in os.walk(real):
+                for name in sorted(names):
+                    path = os.path.join(dirpath, name)
+                    sub = os.path.relpath(path, real).replace(os.sep, "/")
+                    files.append(File.generated(config, f"{dest}/{sub}", abs_src_path=path))
+        else:
+            files.append(File.generated(config, dest, abs_src_path=real))
     _site.clear()
     for f in files:
         if not f.abs_src_path:
@@ -61,7 +91,7 @@ def _rewrite(target: str, page, config, html: bool) -> str:
         hit = _site.get(os.path.join(real, "README.md"))
     if hit is not None:
         if html:
-            here = posixpath.dirname(page.url) if not page.url.endswith("/") else page.url
+            here = page.url if page.url.endswith("/") else posixpath.dirname(page.url)
             return posixpath.relpath(hit.url or ".", here or ".") + frag
         return posixpath.relpath(hit.src_uri, posixpath.dirname(page.file.src_uri) or ".") + frag
     rel = _repo_rel(real)

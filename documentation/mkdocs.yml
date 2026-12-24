@@ -7,8 +7,9 @@ repo_name: darg-labs/worldir
 repo_url: https://github.com/darg-labs/worldir
 edit_uri: edit/main/
 
-# Most pages are symlinks to the README, docs/ and other files in the
-# repository; hooks.py points their relative links at the site or at GitHub.
+# Most pages are files elsewhere in the repository (the README, docs/, ...):
+# hooks.py adds them to the build (see PAGES there) and points their relative
+# links at the site or at GitHub.
 hooks:
   - hooks.py
 

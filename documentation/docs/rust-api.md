@@ -10,7 +10,7 @@ cargo doc --workspace --no-deps --open
 ```
 
 Most users want the `worldir` binary and its JSON instead: see
-[the IR](ir.md), [JSON output](json-output.md) and the [MCP server](mcp.md).
+[the IR](../../docs/ir.md), [JSON output](../../docs/json-output.md) and the [MCP server](../../docs/mcp.md).
 Before 1.0, a minor version may change the IR, the JSON output schemas or the CLI.
 
 | crate | folder | what it holds |
