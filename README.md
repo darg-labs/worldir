@@ -2,6 +2,8 @@
 
 **worldir reads a CAD assembly the way a robot needs to. It compiles a STEP file into a layered engineering IR (geometry, features, interfaces, assembly) and derives the screw-by-screw assembly operations, the robot cell the assembly needs, and its manufacturability findings, with every answer citing the IR entities it came from.**
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-darg-labs-worldir-09beddee/badge.svg)](https://www.tensorblock.co/mcp/servers/github-darg-labs-worldir-09beddee)
+
 [![CI](https://github.com/darg-labs/worldir/actions/workflows/ci.yml/badge.svg)](https://github.com/darg-labs/worldir/actions/workflows/ci.yml)
 [![docs](https://github.com/darg-labs/worldir/actions/workflows/docs.yml/badge.svg)](https://darg-labs.github.io/worldir/)
 [![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue)](#licence)
