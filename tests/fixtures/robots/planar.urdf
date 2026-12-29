@@ -1,0 +1,27 @@
+<robot name="planar">
+  <link name="base"/>
+  <link name="a"/>
+  <link name="b"/>
+  <link name="c"/>
+  <link name="d"/>
+  <link name="tool"/>
+  <link name="camera"/>
+  <joint name="shoulder" type="continuous">
+    <parent link="base"/><child link="a"/><axis xyz="0 0 1"/>
+  </joint>
+  <joint name="elbow" type="continuous">
+    <parent link="a"/><child link="b"/><origin xyz="0.3 0.4 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <joint name="wrist" type="continuous">
+    <parent link="b"/><child link="c"/><origin xyz="-0.2 0 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <joint name="rotate" type="continuous">
+    <parent link="c"/><child link="d"/><origin xyz="0 0.05 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <joint name="mount" type="fixed">
+    <parent link="d"/><child link="tool"/><origin xyz="0.05 0 0"/>
+  </joint>
+  <joint name="pan" type="continuous">
+    <parent link="a"/><child link="camera"/><origin xyz="0 0 1"/><axis xyz="0 1 0"/>
+  </joint>
+</robot>

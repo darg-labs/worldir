@@ -135,6 +135,105 @@ fn cell_needs_four_axes_when_every_screw_shares_one_direction() {
         .any(|a| a["what"] == "payload"));
 }
 
+fn arm(name: &str) -> String {
+    root()
+        .join("tests/fixtures/robots")
+        .join(name)
+        .display()
+        .to_string()
+}
+
+#[test]
+fn cell_compares_each_named_robot_without_changing_the_classes() {
+    let step = fixture("plate_bracket.step");
+    let cat = catalog();
+    let args = ["cell", &step, "--catalog", &cat, "--json"];
+    let plain = json_of(&args);
+    let mut cmd = args.to_vec();
+    let (bench, gantry) = (arm("bench.toml"), arm("gantry.toml"));
+    cmd.extend(["--robot", &bench, "--robot", &gantry]);
+    let v = json_of(&cmd);
+    assert_eq!(v["schema"], "worldir.cell.v1");
+    assert_eq!(v["robot_classes"], plain["robot_classes"]);
+    assert_eq!(v["abstentions"], plain["abstentions"]);
+    assert_eq!(v["robots"][0]["name"], "Bench arm");
+    assert_eq!(v["robots"][0]["suitable"], true);
+    assert!(v["robots"][0]["why_not"].is_null());
+    let why = v["robots"][1]["why_not"].as_str().unwrap();
+    assert!(why.contains("3 axes, needs 4") && why.contains("repeatability"));
+}
+
+#[test]
+fn cell_uses_only_the_selected_urdf_chain() {
+    for (urdf, dof, reach) in [("planar.urdf", 4, 800.0), ("six.urdf", 6, 1000.0)] {
+        let v = json_of(&[
+            "cell",
+            &fixture("plate_bracket.step"),
+            "--catalog",
+            &catalog(),
+            "--robot",
+            &arm("bench.toml"),
+            "--robot-urdf",
+            &arm(urdf),
+            "--base",
+            "base",
+            "--tool",
+            "tool",
+            "--json",
+        ]);
+        let a = &v["robots"][0];
+        assert_eq!(a["dof"], dof);
+        assert_eq!(a["max_reach_mm"], reach);
+        assert_eq!(a["max_payload_g"], 2000.0);
+        assert_eq!(a["repeatability_mm"], 0.1);
+        assert_eq!(a["suitable"], true);
+        assert!(v["notes"].as_array().unwrap().iter().any(|n| {
+            let note = n.as_str().unwrap();
+            note.contains("joint limits") && note.contains("self-collision")
+        }));
+    }
+}
+
+#[test]
+fn cell_rejects_an_unrelated_tool_and_ambiguous_ratings() {
+    let step = fixture("plate_bracket.step");
+    let (bench, gantry, urdf) = (arm("bench.toml"), arm("gantry.toml"), arm("planar.urdf"));
+    let args = [
+        "cell",
+        &step,
+        "--robot-urdf",
+        &urdf,
+        "--base",
+        "base",
+        "--tool",
+        "tool",
+    ];
+    for extra in [&[][..], &["--robot", &bench, "--robot", &gantry][..]] {
+        assert!(!worldir(&args)
+            .args(extra)
+            .output()
+            .unwrap()
+            .status
+            .success());
+    }
+    let out = worldir(&[
+        "cell",
+        &step,
+        "--robot",
+        &bench,
+        "--robot-urdf",
+        &urdf,
+        "--base",
+        "camera",
+        "--tool",
+        "tool",
+    ])
+    .output()
+    .unwrap();
+    assert!(!out.status.success());
+    assert!(String::from_utf8_lossy(&out.stderr).contains("camera"));
+}
+
 #[test]
 fn without_identity_no_stack_is_invented() {
     let v = json_of(&[

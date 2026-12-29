@@ -1,0 +1,5 @@
+name = "Bench arm"
+dof = 6
+max_reach_mm = 950
+max_payload_g = 2000
+repeatability_mm = 0.1

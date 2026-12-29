@@ -100,7 +100,7 @@ worldir parts FILE [--offset N --limit N]
 worldir features FILE [--part ID --limit N]
 worldir interfaces FILE [--limit N]
 worldir ops FILE [--json]
-worldir cell FILE [--json]
+worldir cell FILE [--robot ROBOT.toml]... [--robot-urdf ARM.urdf --base LINK --tool LINK] [--json]
 worldir dfm FILE [--json --limit N]
 worldir advise FILE [--limit N]
 worldir explain FILE ENTITY            full id or a unique prefix of 8+ hex digits
@@ -162,8 +162,9 @@ scripts/run-gates.sh receipts/my-run
 
 ## What doesn't work yet
 
-- **No collision, reachability or grasp checks.** `cell` says what a robot must be capable of,
-  not that a given robot can do it. There is no robot model and no swept-volume test.
+- **No collision, reachability or grasp checks.** `cell` can [compare named robots](docs/json-output.md#compare-named-robots)
+  using ratings and an optional URDF chain. A reach bound alone cannot prove that an arm
+  can follow a path. There is no swept-volume test.
 - **No payload.** STEP does not store volume and worldir has no solid kernel, so payload and mass
   abstain rather than use a bounding box ([#6](https://github.com/darg-labs/worldir/issues/6)).
   Where density is needed it is assumed (steel for catalogue parts, printed plastic for the

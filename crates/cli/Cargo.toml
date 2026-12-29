@@ -16,9 +16,11 @@ path = "src/main.rs"
 anyhow = { workspace = true }
 blake3 = { workspace = true }
 clap = { workspace = true }
+roxmltree = "0.21"
 rustc-hash = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
 eir = { package = "worldir-eir", path = "../eir" }
 step = { package = "worldir-step", path = "../step" }
 mesh = { package = "worldir-mesh", path = "../mesh" }

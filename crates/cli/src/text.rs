@@ -157,18 +157,26 @@ pub fn cell(v: &Value) {
     for d in v["drivers"].as_array().into_iter().flatten() {
         println!("  tool {} × {}", s(&d["tool"]), s(&d["operations"]));
     }
-    println!("\nrobot classes");
-    for c in v["robot_classes"].as_array().into_iter().flatten() {
-        let ok = c["suitable"].as_bool().unwrap_or(false);
-        println!(
-            "  {:<24} {}",
-            s(&c["class"]),
-            if ok {
-                "suitable".to_owned()
-            } else {
-                format!("no: {}", s(&c["why_not"]))
-            }
-        );
+    for (key, label, name) in [
+        ("robot_classes", "robot classes", "class"),
+        ("robots", "robots", "name"),
+    ] {
+        let Some(rows) = v[key].as_array() else {
+            continue;
+        };
+        println!("\n{label}");
+        for c in rows {
+            let ok = c["suitable"].as_bool().unwrap_or(false);
+            println!(
+                "  {:<24} {}",
+                s(&c[name]),
+                if ok {
+                    "suitable".to_owned()
+                } else {
+                    format!("no: {}", s(&c["why_not"]))
+                }
+            );
+        }
     }
     for n in v["notes"].as_array().into_iter().flatten() {
         println!("note: {}", s(n));

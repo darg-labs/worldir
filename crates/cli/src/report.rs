@@ -520,7 +520,7 @@ pub fn ops(c: &Compiled, cat: &CatalogStatus) -> Value {
 }
 
 /// `worldir cell` / MCP `cell_requirements`.
-pub fn cell(c: &Compiled, cat: &CatalogStatus) -> Value {
+pub fn cell(c: &Compiled, cat: &CatalogStatus, robots: &[crate::robots::Arm]) -> Value {
     let parts: std::collections::BTreeMap<EntityId, eir::Part> =
         c.parts.iter().map(|(k, v)| (*k, v.clone())).collect();
     let idmap: std::collections::BTreeMap<EntityId, String> =
@@ -530,7 +530,7 @@ pub fn cell(c: &Compiled, cat: &CatalogStatus) -> Value {
             .iter()
             .map(|i| (Ref::new(Kind::Instance, i.id), i.part.id))
             .collect();
-    let cell = robot::plan(&robot::Input {
+    let mut cell = robot::plan(&robot::Input {
         source: c.source.clone(),
         instances: &c.l0.instances,
         parts: &parts,
@@ -564,11 +564,23 @@ pub fn cell(c: &Compiled, cat: &CatalogStatus) -> Value {
              floor, not a finding",
         ));
     }
+    let has_urdf = robots.iter().any(|arm| arm.urdf.is_some());
+    if has_urdf {
+        cell.notes.push(
+            "URDF reach is an upper bound. It ignores rotational joint limits and \
+            self-collision. A slide contributes its maximum absolute travel."
+                .to_owned(),
+        );
+    }
     abst.push(abstain(
         "collision, reachability and grasp",
-        "capability only: no robot model, swept volume or grasp is checked",
+        if has_urdf {
+            "capability only: no inverse kinematics, swept volume or grasp is checked"
+        } else {
+            "capability only: no robot model, swept volume or grasp is checked"
+        },
     ));
-    let payload = json!({
+    let mut payload = json!({
         "envelope_mm": v3(cell.envelope_mm),
         "reach_mm": r6(cell.reach_mm),
         "payload_g": cell.payload_g.map(r6),
@@ -591,6 +603,18 @@ pub fn cell(c: &Compiled, cat: &CatalogStatus) -> Value {
         "only_repeatability_blocks": robot::only_repeatability_blocks(&cell),
         "notes": cell.notes,
     });
+    if !robots.is_empty() {
+        let rows: Vec<_> = robots.iter().map(|arm| {
+            let why = robot::why_not(&cell, arm.dof, arm.max_reach_mm, arm.max_payload_g, arm.repeatability_mm);
+            json!({
+                "name": arm.name, "dof": arm.dof, "max_reach_mm": r6(arm.max_reach_mm),
+                "max_payload_g": r6(arm.max_payload_g), "repeatability_mm": r6(arm.repeatability_mm),
+                "urdf": arm.urdf.as_ref().map(|(base, tool)| json!({"base": base, "tool": tool})),
+                "suitable": why.is_empty(), "why_not": (!why.is_empty()).then_some(why),
+            })
+        }).collect();
+        payload["robots"] = Value::Array(rows);
+    }
     finish(envelope("worldir.cell.v1", c, cat), payload, abst)
 }
 
