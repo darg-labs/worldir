@@ -461,37 +461,49 @@ pub fn only_repeatability_blocks(cell: &Cell) -> bool {
         })
 }
 
+/// Reasons a robot falls short of the known cell requirements. An empty string
+/// means all known requirements are met, with the same abstentions as the cell.
+pub fn why_not(
+    cell: &Cell,
+    dof: u8,
+    max_reach_mm: f64,
+    max_payload_g: f64,
+    repeatability_mm: f64,
+) -> String {
+    let mut why = Vec::new();
+    if dof < cell.dof {
+        why.push(format!("{dof} axes, needs {}", cell.dof));
+    }
+    if max_reach_mm < cell.reach_mm {
+        why.push(format!("reach {max_reach_mm:.0} < {:.0}mm", cell.reach_mm));
+    }
+    if let Some(p) = cell.payload_g {
+        if max_payload_g < p {
+            why.push(format!("payload {max_payload_g:.0} < {p:.0}g"));
+        }
+    }
+    if let Some(r) = cell.repeatability_mm {
+        // 0.4 mm / 4 can be just short of 0.1 after a subtraction.
+        if repeatability_mm > r + 1e-6 {
+            why.push(format!("repeatability ±{repeatability_mm:.3} > ±{r:.3}mm"));
+        }
+    }
+    why.join(", ")
+}
+
 /// Which classes meet the requirement, and why the others do not.
 pub fn matches(cell: &Cell) -> Vec<(&'static str, bool, String)> {
     CLASSES
         .iter()
         .map(|c| {
-            let mut why = Vec::new();
-            if c.dof < cell.dof {
-                why.push(format!("{} axes, needs {}", c.dof, cell.dof));
-            }
-            if c.max_reach_mm < cell.reach_mm {
-                why.push(format!(
-                    "reach {:.0} < {:.0}mm",
-                    c.max_reach_mm, cell.reach_mm
-                ));
-            }
-            if let Some(p) = cell.payload_g {
-                if c.max_payload_g < p {
-                    why.push(format!("payload {:.0} < {p:.0}g", c.max_payload_g));
-                }
-            }
-            if let Some(r) = cell.repeatability_mm {
-                // A micron of slack: 0.4 mm / 4 is 0.09999… in floating point, and a class rated
-                // ±0.100 must not be excluded by the last bit of a subtraction.
-                if c.repeatability_mm > r + 1e-6 {
-                    why.push(format!(
-                        "repeatability ±{:.3} > ±{r:.3}mm",
-                        c.repeatability_mm
-                    ));
-                }
-            }
-            (c.name, why.is_empty(), why.join(", "))
+            let why = why_not(
+                cell,
+                c.dof,
+                c.max_reach_mm,
+                c.max_payload_g,
+                c.repeatability_mm,
+            );
+            (c.name, why.is_empty(), why)
         })
         .collect()
 }

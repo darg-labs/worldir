@@ -144,7 +144,7 @@ impl Server {
             }
             "interfaces" => crate::report::interfaces(c, cat, limit_feat),
             "fastener_operations" => crate::report::ops(c, cat),
-            "cell_requirements" => crate::report::cell(c, cat),
+            "cell_requirements" => crate::report::cell(c, cat, &[]),
             "dfm_findings" => crate::report::dfm(c, cat, limit_dfm),
             "fastener_advice" => crate::report::advise(c, cat, catalog, usize_arg("limit", 50)),
             "explain" => {

@@ -149,8 +149,41 @@ ymax, zmax]` in the part frame), `faces`, `holes`, `shafts`, `instances[]` (inst
 | `drivers[]` | `tool`, `operations` |
 | `screw_ops`, `place_ops`, `insertions`, `unknown_driver_ops` | counts |
 | `robot_classes[]` | `class`, `suitable`, `why_not` for SCARA 4-axis, 6-axis industrial and collaborative 6-axis |
+| `robots[]` | only with `--robot`, one entry per file in command-line order. Each gives the five ratings below, `suitable`, `why_not` and `urdf` (the selected `base` and `tool` links, or `null`) |
 | `only_repeatability_blocks` | true when repeatability is the only thing ruling a class out |
 | `notes[]` | plain-language caveats and the assumptions used |
+
+### Compare named robots
+
+Pass a local TOML file for each arm. For example, `tests/fixtures/robots/bench.toml` contains
+
+```toml
+name = "Bench arm"
+dof = 6
+max_reach_mm = 950
+max_payload_g = 2000
+repeatability_mm = 0.1
+```
+
+```sh
+worldir cell part.step --robot bench.toml --robot gantry.toml --json
+worldir cell part.step --robot bench.toml --robot-urdf arm.urdf --base base --tool tool --json
+```
+
+Use positive, finite ratings. A smaller repeatability error is better. The comparisons use
+the same tests as the built-in classes. A suitable robot meets the **known** requirements.
+Read `abstentions` too. For example, a missing part mass prevents a payload check.
+
+With a URDF, supply exactly one TOML for the name, payload and repeatability. The chain
+replaces `dof` and `max_reach_mm`, so those two fields may be omitted. Each revolute,
+continuous or prismatic joint between the named links contributes one axis. Fixed joints
+add their offsets only. Coupled and multi-axis joints on that path are unsupported.
+
+The reach bound sums the lengths of the joint origin offsets in metres and converts the
+result to millimetres. A prismatic joint also contributes the larger absolute end stop
+and needs both limits. The bound ignores rotational joint limits and self-collision.
+It cannot establish that a pose is reachable. Only the local XML is read, without
+loading meshes or expanding Xacro.
 
 ## `worldir.dfm.v1`: `worldir dfm FILE --json [--limit N]`
 

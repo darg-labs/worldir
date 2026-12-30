@@ -8,6 +8,7 @@ mod identity;
 mod mcp;
 mod ops;
 mod report;
+mod robots;
 mod text;
 
 use anyhow::Result;
@@ -89,7 +90,11 @@ enum Cmd {
     /// Robot assembly operations: drive this screw along this axis to this depth.
     Ops { file: PathBuf },
     /// Robot cell requirements: reach, payload, repeatability, degrees of freedom, drivers.
-    Cell { file: PathBuf },
+    Cell {
+        file: PathBuf,
+        #[command(flatten)]
+        robots: robots::Options,
+    },
     /// Design-for-manufacture findings on made parts.
     Dfm {
         file: PathBuf,
@@ -230,8 +235,9 @@ fn run(cli: Cli) -> Result<()> {
                         Ok(())
                     }
                 }
-                Cmd::Cell { file } => {
-                    let v = report::cell(&s.compile(&file)?, &s.status);
+                Cmd::Cell { file, robots } => {
+                    let robots = robots.load()?;
+                    let v = report::cell(&s.compile(&file)?, &s.status, &robots);
                     if json {
                         emit(&v)
                     } else {

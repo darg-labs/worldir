@@ -1,0 +1,27 @@
+<robot name="six">
+  <link name="base"/>
+  <link name="column"/>
+  <link name="upper"/>
+  <link name="forearm"/>
+  <link name="wrist"/>
+  <link name="flange"/>
+  <link name="tool"/>
+  <joint name="turn" type="continuous">
+    <parent link="base"/><child link="column"/><origin xyz="0 0 0.1"/><axis xyz="0 0 1"/>
+  </joint>
+  <joint name="shoulder" type="continuous">
+    <parent link="column"/><child link="upper"/><origin xyz="0 0 0.2"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="elbow" type="continuous">
+    <parent link="upper"/><child link="forearm"/><origin xyz="0.3 0 0"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="roll" type="continuous">
+    <parent link="forearm"/><child link="wrist"/><origin xyz="0.25 0 0"/><axis xyz="1 0 0"/>
+  </joint>
+  <joint name="pitch" type="continuous">
+    <parent link="wrist"/><child link="flange"/><origin xyz="0.05 0 0"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="rotate" type="continuous">
+    <parent link="flange"/><child link="tool"/><origin xyz="0.1 0 0"/><axis xyz="0 0 1"/>
+  </joint>
+</robot>

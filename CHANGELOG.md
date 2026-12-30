@@ -7,6 +7,11 @@ version may change the IR, the JSON output schemas or the CLI.
 
 ## [Unreleased]
 
+### Added
+
+- `worldir cell` can compare named robots against assembly requirements using
+  TOML ratings and an optional URDF chain.
+
 ## [0.1.1] - 2026-12-24
 
 ### Added

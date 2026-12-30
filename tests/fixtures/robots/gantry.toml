@@ -1,0 +1,5 @@
+name = "Gantry"
+dof = 3
+max_reach_mm = 1000
+max_payload_g = 3000
+repeatability_mm = 0.2
